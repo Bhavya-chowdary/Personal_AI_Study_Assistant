@@ -1,0 +1,65 @@
+
+[
+  {
+    "question": "What are the main components of the Transformer architecture?",
+    "document_id": 4,
+    "expected_answer": "The Transformer consists of an encoding component and a decoding component. The encoding component is a stack of encoders, and the decoding component is a stack of decoders.",
+    "relevant_pages": [2]
+  },
+  {
+    "question": "How many encoders and decoders are used in the original Transformer described in the document?",
+    "document_id": 4,
+    "expected_answer": "The original Transformer uses six encoders and six decoders stacked on top of each other.",
+    "relevant_pages": [2]
+  },
+  {
+    "question": "What are the two sub-layers of an encoder?",
+    "document_id": 4,
+    "expected_answer": "The encoder consists of a self-attention layer and a feed-forward neural network.",
+    "relevant_pages": [3]
+  },
+  {
+    "question": "What happens to input words before they enter the encoder?",
+    "document_id": 4,
+    "expected_answer": "Each input word is converted into a vector using an embedding algorithm. In the example described, each word is embedded into a vector of size 512.",
+    "relevant_pages": [4]
+  },
+  {
+    "question": "How does self-attention help the model understand the word 'it' in a sentence?",
+    "document_id": 4,
+    "expected_answer": "Self-attention allows the model to associate the word 'it' with 'animal' by looking at other relevant positions in the input sequence.",
+    "relevant_pages": [5]
+  },
+  {
+    "question": "What are the three vectors created during the self-attention calculation?",
+    "document_id": 4,
+    "expected_answer": "The three vectors are Query, Key, and Value. They are created by multiplying the input embedding by three weight matrices trained during the training process.",
+    "relevant_pages": [6]
+  },
+  {
+    "question": "How is the self-attention score calculated?",
+    "document_id": 4,
+    "expected_answer": "The score is calculated by taking the dot product of the Query vector with the Key vector of the respective word being evaluated. The scores are divided by the square root of the key dimension and passed through a Softmax operation.",
+    "relevant_pages": [7]
+  },
+  {
+    "question": "How does Multi-Head Attention work?",
+    "document_id": 4,
+    "expected_answer": "Multi-Head Attention uses multiple sets of Query, Key, and Value weight matrices. Each set performs a separate attention calculation. The resulting matrices are concatenated and multiplied by an additional weight matrix called WO.",
+    "relevant_pages": [9, 10]
+  },
+  {
+    "question": "Why does the Transformer use positional encoding?",
+    "document_id": 4,
+    "expected_answer": "Positional encoding provides information about the order of words in the input sequence. It adds a vector to each input embedding to help the model determine the position of each word and the distance between different words.",
+    "relevant_pages": [12, 13]
+  },
+  {
+    "question": "How does the decoder prevent itself from attending to future positions?",
+    "document_id": 4,
+    "expected_answer": "The decoder's self-attention layer is allowed to attend only to earlier positions in the output sequence. Future positions are masked by setting them to negative infinity before the Softmax step.",
+    "relevant_pages": [17]
+  }
+]
+
+

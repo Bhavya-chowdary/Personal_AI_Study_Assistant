@@ -1,0 +1,804 @@
+{
+    "evaluation_configuration": {
+        "top_k": 5,
+        "dataset": "evaluation\\test_dataset.json"
+    },
+    "summary": {
+        "total_questions": 10,
+        "precision_at_k": 0.26833333333333337,
+        "recall_at_k": 0.9,
+        "mrr": 0.7033333333333334,
+        "average_correctness": 4.6,
+        "average_faithfulness": 4.7,
+        "unanswerable_fallback_accuracy": null
+    },
+    "details": [
+        {
+            "question": "What are the main components of the Transformer architecture?",
+            "document_id": 4,
+            "expected_answer": "The Transformer consists of an encoding component and a decoding component. The encoding component is a stack of encoders, and the decoding component is a stack of decoders.",
+            "relevant_pages": [
+                2
+            ],
+            "retrieved_pages": [
+                21,
+                15,
+                1,
+                16,
+                1
+            ],
+            "retrieved_chunks": [
+                {
+                    "page_number": 21,
+                    "chunk_index": 0,
+                    "text": "Go Forth And Transform\nI hope you’ve found this a useful place to start to break the ice with the major concepts of the Transformer. If you want\nto go deeper, I’d suggest these next steps:\nRead the Attention Is All You Need (https://arxiv.org/abs/1706.03762) paper, the Transformer blog post\n(Transformer: A Novel Neural Network Architecture for Language Understanding\n(https://ai.googleblog.com/2017/08/transformer-novel-neural-network.html)), and the Tensor2Tensor\nannouncement (https://ai.googleblog.com/2017/06/accelerating-deep-learning-research.html).\nWatch Łukasz Kaiser’s talk (https://www.youtube.com/watch?v=rBCqOTEfxvg) walking through the model and its\ndetails\nPlay with the Jupyter Notebook provided as part of the Tensor2Tensor repo",
+                    "rerank_score": -1.1160496473312378
+                },
+                {
+                    "page_number": 15,
+                    "chunk_index": 0,
+                    "text": "The Residuals\nOne detail in the architecture of the encoder that we need to mention before moving on, is that each sub-layer (self-\nattention, ffnn) in each encoder has a residual connection around it, and is followed by a layer-normalization\n(https://arxiv.org/abs/1607.06450) step.\nIf we’re to visualize the vectors and the layer-norm operation associated with self attention, it would look like this:\nThis goes for the sub-layers of the decoder as well. If we’re to think of a Transformer of 2 stacked encoders and\ndecoders, it would look something like this:\n1/31/26, 3:38 PM\nThe Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.\nhttps://jalammar.github.io/illustrated-transformer/\n15/22",
+                    "rerank_score": -2.185483455657959
+                },
+                {
+                    "page_number": 1,
+                    "chunk_index": 2,
+                    "text": "Transformer outperforms the Google Neural Machine Translation model in specific tasks. The biggest benefit,\nhowever, comes from how The Transformer lends itself to parallelization. It is in fact Google Cloud’s recommendation\nto use The Transformer as a reference model to use their Cloud TPU (https://cloud.google.com/tpu/) offering. So let’s\ntry to break the model apart and look at how it functions.\nThe Transformer was proposed in the paper Attention is All You Need (https://arxiv.org/abs/1706.03762). A TensorFlow\nimplementation of it is available as a part of the Tensor2Tensor (https://github.com/tensorflow/tensor2tensor) package.\nHarvard’s NLP group created a guide annotating the paper with PyTorch implementation",
+                    "rerank_score": -3.0176188945770264
+                },
+                {
+                    "page_number": 16,
+                    "chunk_index": 0,
+                    "text": "The Decoder Side\nNow that we’ve covered most of the concepts on the encoder side, we basically know how the components of\ndecoders work as well. But let’s take a look at how they work together.\nThe encoder start by processing the input sequence. The output of the top encoder is then transformed into a set of\nattention vectors K and V. These are to be used by each decoder in its “encoder-decoder attention” layer which helps\nthe decoder focus on appropriate places in the input sequence:\nAfter finishing the encoding phase, we begin the decoding phase. Each step in the decoding phase outputs an element from the output\nsequence (the English translation sentence in this case).\nThe following steps repeat the process until a special symbol is reached indicating the transformer decoder has",
+                    "rerank_score": -3.597031354904175
+                },
+                {
+                    "page_number": 1,
+                    "chunk_index": 1,
+                    "text": "Transformer models and how they've evolved in the seven years since the original Transformer (like\nMulti-Query Attention and RoPE Positional embeddings).\nIn the previous post, we looked at Attention (https://jalammar.github.io/visualizing-neural-machine-translation-\nmechanics-of-seq2seq-models-with-attention/) – a ubiquitous method in modern deep learning models. Attention is a\nconcept that helped improve the performance of neural machine translation applications. In this post, we will look at\nThe Transformer – a model that uses attention to boost the speed with which these models can be trained. The\nTransformer outperforms the Google Neural Machine Translation model in specific tasks. The biggest benefit,",
+                    "rerank_score": -3.6846628189086914
+                }
+            ],
+            "retrieval_metrics": {
+                "precision_at_k": 0.0,
+                "recall_at_k": 0.0,
+                "mrr": 0
+            },
+            "generated_answer": "The Transformer is built from two symmetric parts – an **encoder stack** and a **decoder stack**.  \n\nEach **encoder layer** contains:  \n* a **self‑attention** sub‑layer,  \n* a **feed‑forward neural network (FFNN)** sub‑layer,  \n* a **residual connection** that wraps each sub‑layer, and  \n* a **layer‑normalization** step applied after the residual connection.  \n\nThe **decoder layers** have the same self‑attention, FFNN, residual and layer‑norm components, and in addition include an **encoder‑decoder attention** sub‑layer that uses the key (K) and value (V) vectors produced by the top encoder to let the decoder attend to the input sequence.  \n\nThus, the main components of the Transformer architecture are the stacked encoder and decoder modules, each built from self‑attention, feed‑forward networks, residual connections, and layer‑normalization, with the decoder also containing an encoder‑decoder attention mechanism.  \n\n**Citations**:  \n- Encoder sub‑layers (self‑attention, FFNN, residual connection, layer‑norm) – [Source 1]  \n- Decoder’s encoder‑decoder attention and overall encoder/decoder flow – [Source 2]",
+            "returned_sources": [
+                {
+                    "source": "Source 1",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 15,
+                    "chunk_index": 0
+                },
+                {
+                    "source": "Source 2",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 16,
+                    "chunk_index": 0
+                }
+            ],
+            "answer_metrics": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "reason": "The answer correctly identifies the encoder and decoder stacks as the main components, matching the expected answer, and adds detailed sub‑components (self‑attention, feed‑forward, residual connections, layer‑norm, encoder‑decoder attention) that are all explicitly mentioned in the retrieved context."
+            },
+            "unanswerable_fallback_correct": null
+        },
+        {
+            "question": "How many encoders and decoders are used in the original Transformer described in the document?",
+            "document_id": 4,
+            "expected_answer": "The original Transformer uses six encoders and six decoders stacked on top of each other.",
+            "relevant_pages": [
+                2
+            ],
+            "retrieved_pages": [
+                10,
+                15,
+                16,
+                16,
+                2
+            ],
+            "retrieved_chunks": [
+                {
+                    "page_number": 10,
+                    "chunk_index": 0,
+                    "text": "2. It gives the attention layer multiple “representation subspaces”. As we’ll see next, with multi-headed attention we\nhave not only one, but multiple sets of Query/Key/Value weight matrices (the Transformer uses eight attention\nheads, so we end up with eight sets for each encoder/decoder). Each of these sets is randomly initialized. Then,\nafter training, each set is used to project the input embeddings (or vectors from lower encoders/decoders) into a\ndifferent representation subspace.\nWith multi-headed attention, we maintain separate Q/K/V weight matrices for each head resulting in different Q/K/V matrices. As we did\nbefore, we multiply X by the WQ/WK/WV matrices to produce Q/K/V matrices.",
+                    "rerank_score": 1.936822772026062
+                },
+                {
+                    "page_number": 15,
+                    "chunk_index": 0,
+                    "text": "The Residuals\nOne detail in the architecture of the encoder that we need to mention before moving on, is that each sub-layer (self-\nattention, ffnn) in each encoder has a residual connection around it, and is followed by a layer-normalization\n(https://arxiv.org/abs/1607.06450) step.\nIf we’re to visualize the vectors and the layer-norm operation associated with self attention, it would look like this:\nThis goes for the sub-layers of the decoder as well. If we’re to think of a Transformer of 2 stacked encoders and\ndecoders, it would look something like this:\n1/31/26, 3:38 PM\nThe Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.\nhttps://jalammar.github.io/illustrated-transformer/\n15/22",
+                    "rerank_score": 1.1122255325317383
+                },
+                {
+                    "page_number": 16,
+                    "chunk_index": 0,
+                    "text": "The Decoder Side\nNow that we’ve covered most of the concepts on the encoder side, we basically know how the components of\ndecoders work as well. But let’s take a look at how they work together.\nThe encoder start by processing the input sequence. The output of the top encoder is then transformed into a set of\nattention vectors K and V. These are to be used by each decoder in its “encoder-decoder attention” layer which helps\nthe decoder focus on appropriate places in the input sequence:\nAfter finishing the encoding phase, we begin the decoding phase. Each step in the decoding phase outputs an element from the output\nsequence (the English translation sentence in this case).\nThe following steps repeat the process until a special symbol is reached indicating the transformer decoder has",
+                    "rerank_score": 0.6896337270736694
+                },
+                {
+                    "page_number": 16,
+                    "chunk_index": 1,
+                    "text": "The following steps repeat the process until a special symbol is reached indicating the transformer decoder has\ncompleted its output. The output of each step is fed to the bottom decoder in the next time step, and the decoders\nbubble up their decoding results just like the encoders did. And just like we did with the encoder inputs, we embed and\nadd positional encoding to those decoder inputs to indicate the position of each word.\n1/31/26, 3:38 PM\nThe Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.\nhttps://jalammar.github.io/illustrated-transformer/\n16/22",
+                    "rerank_score": -0.7016317844390869
+                },
+                {
+                    "page_number": 2,
+                    "chunk_index": 1,
+                    "text": "stack of decoders of the same number.\n1/31/26, 3:38 PM\nThe Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.\nhttps://jalammar.github.io/illustrated-transformer/\n2/22",
+                    "rerank_score": -1.3093035221099854
+                }
+            ],
+            "retrieval_metrics": {
+                "precision_at_k": 0.25,
+                "recall_at_k": 1.0,
+                "mrr": 0.2
+            },
+            "generated_answer": "The document describes a Transformer that has **two stacked encoders and two stacked decoders**【Source 1】.",
+            "returned_sources": [
+                {
+                    "source": "Source 1",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 15,
+                    "chunk_index": 0
+                }
+            ],
+            "answer_metrics": {
+                "correctness": 1,
+                "faithfulness": 2,
+                "reason": "The answer states that the Transformer has two encoders and two decoders, which contradicts the expected answer of six each, making it completely incorrect. The retrieved context only mentions a hypothetical example of \"2 stacked encoders and decoders\" and does not claim that the original Transformer uses two; thus the answer is not supported by the provided material and contains unsupported claims."
+            },
+            "unanswerable_fallback_correct": null
+        },
+        {
+            "question": "What are the two sub-layers of an encoder?",
+            "document_id": 4,
+            "expected_answer": "The encoder consists of a self-attention layer and a feed-forward neural network.",
+            "relevant_pages": [
+                3
+            ],
+            "retrieved_pages": [
+                3,
+                15,
+                5,
+                4,
+                17
+            ],
+            "retrieved_chunks": [
+                {
+                    "page_number": 3,
+                    "chunk_index": 0,
+                    "text": "The encoders are all identical in structure (yet they do not share weights). Each one is broken down into two sub-\nlayers:\nThe encoder’s inputs first flow through a self-attention layer – a layer that helps the encoder look at other words in the\ninput sentence as it encodes a specific word. We’ll look closer at self-attention later in the post.\nThe outputs of the self-attention layer are fed to a feed-forward neural network. The exact same feed-forward network\nis independently applied to each position.\nThe decoder has both those layers, but between them is an attention layer that helps the decoder focus on relevant\nparts of the input sentence (similar what attention does in seq2seq models (https://jalammar.github.io/visualizing-",
+                    "rerank_score": 7.546772003173828
+                },
+                {
+                    "page_number": 15,
+                    "chunk_index": 0,
+                    "text": "The Residuals\nOne detail in the architecture of the encoder that we need to mention before moving on, is that each sub-layer (self-\nattention, ffnn) in each encoder has a residual connection around it, and is followed by a layer-normalization\n(https://arxiv.org/abs/1607.06450) step.\nIf we’re to visualize the vectors and the layer-norm operation associated with self attention, it would look like this:\nThis goes for the sub-layers of the decoder as well. If we’re to think of a Transformer of 2 stacked encoders and\ndecoders, it would look something like this:\n1/31/26, 3:38 PM\nThe Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.\nhttps://jalammar.github.io/illustrated-transformer/\n15/22",
+                    "rerank_score": 5.148784637451172
+                },
+                {
+                    "page_number": 5,
+                    "chunk_index": 0,
+                    "text": "Next, we’ll switch up the example to a shorter sentence and we’ll look at what happens in each sub-layer of the\nencoder.\nNow We’re Encoding!\nAs we’ve mentioned already, an encoder receives a list of vectors as input. It processes this list by passing these\nvectors into a ‘self-attention’ layer, then into a feed-forward neural network, then sends out the output upwards to the\nnext encoder.\nThe word at each position passes through a self-attention process. Then, they each pass through a feed-forward neural network -- the\nexact same network with each vector flowing through it separately.\nSelf-Attention at a High Level\nDon’t be fooled by me throwing around the word “self-attention” like it’s a concept everyone should be familiar with. I",
+                    "rerank_score": 3.130518913269043
+                },
+                {
+                    "page_number": 4,
+                    "chunk_index": 1,
+                    "text": "they receive a list of vectors each of the size 512 – In the bottom encoder that would be the word embeddings, but in\nother encoders, it would be the output of the encoder that’s directly below. The size of this list is hyperparameter we\ncan set – basically it would be the length of the longest sentence in our training dataset.\nAfter embedding the words in our input sequence, each of them flows through each of the two layers of the encoder.\nHere we begin to see one key property of the Transformer, which is that the word in each position flows through its\nown path in the encoder. There are dependencies between these paths in the self-attention layer. The feed-forward\nlayer does not have those dependencies, however, and thus the various paths can be executed in parallel while",
+                    "rerank_score": 2.5687808990478516
+                },
+                {
+                    "page_number": 17,
+                    "chunk_index": 0,
+                    "text": "The self attention layers in the decoder operate in a slightly different way than the one in the encoder:\nIn the decoder, the self-attention layer is only allowed to attend to earlier positions in the output sequence. This is\ndone by masking future positions (setting them to -inf) before the softmax step in the self-attention calculation.\nThe “Encoder-Decoder Attention” layer works just like multiheaded self-attention, except it creates its Queries matrix\nfrom the layer below it, and takes the Keys and Values matrix from the output of the encoder stack.\nThe Final Linear and Softmax Layer\nThe decoder stack outputs a vector of floats. How do we turn that into a word? That’s the job of the final Linear layer\nwhich is followed by a Softmax Layer.",
+                    "rerank_score": 2.0844969749450684
+                }
+            ],
+            "retrieval_metrics": {
+                "precision_at_k": 0.2,
+                "recall_at_k": 1.0,
+                "mrr": 1.0
+            },
+            "generated_answer": "The encoder is composed of two sub‑layers:\n\n1. **A self‑attention layer** – the input vectors first pass through self‑attention, allowing each word to attend to the others in the sentence.  \n2. **A feed‑forward neural network (FFNN)** – the outputs of the self‑attention layer are then processed independently by the same feed‑forward network at each position.  \n\nThese two sub‑layers together form each encoder block【Source 1†L1-L4】【Source 3†L1-L4】.",
+            "returned_sources": [
+                {
+                    "source": "Source 1",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 3,
+                    "chunk_index": 0
+                },
+                {
+                    "source": "Source 2",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 15,
+                    "chunk_index": 0
+                },
+                {
+                    "source": "Source 3",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 5,
+                    "chunk_index": 0
+                },
+                {
+                    "source": "Source 4",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 4,
+                    "chunk_index": 1
+                }
+            ],
+            "answer_metrics": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "reason": "The generated answer correctly identifies the two sub-layers (self‑attention layer and feed‑forward neural network) exactly as described in the retrieved context, providing a complete and accurate response."
+            },
+            "unanswerable_fallback_correct": null
+        },
+        {
+            "question": "What happens to input words before they enter the encoder?",
+            "document_id": 4,
+            "expected_answer": "Each input word is converted into a vector using an embedding algorithm. In the example described, each word is embedded into a vector of size 512.",
+            "relevant_pages": [
+                4
+            ],
+            "retrieved_pages": [
+                5,
+                3,
+                4,
+                17,
+                4
+            ],
+            "retrieved_chunks": [
+                {
+                    "page_number": 5,
+                    "chunk_index": 0,
+                    "text": "Next, we’ll switch up the example to a shorter sentence and we’ll look at what happens in each sub-layer of the\nencoder.\nNow We’re Encoding!\nAs we’ve mentioned already, an encoder receives a list of vectors as input. It processes this list by passing these\nvectors into a ‘self-attention’ layer, then into a feed-forward neural network, then sends out the output upwards to the\nnext encoder.\nThe word at each position passes through a self-attention process. Then, they each pass through a feed-forward neural network -- the\nexact same network with each vector flowing through it separately.\nSelf-Attention at a High Level\nDon’t be fooled by me throwing around the word “self-attention” like it’s a concept everyone should be familiar with. I",
+                    "rerank_score": 3.1140666007995605
+                },
+                {
+                    "page_number": 3,
+                    "chunk_index": 0,
+                    "text": "The encoders are all identical in structure (yet they do not share weights). Each one is broken down into two sub-\nlayers:\nThe encoder’s inputs first flow through a self-attention layer – a layer that helps the encoder look at other words in the\ninput sentence as it encodes a specific word. We’ll look closer at self-attention later in the post.\nThe outputs of the self-attention layer are fed to a feed-forward neural network. The exact same feed-forward network\nis independently applied to each position.\nThe decoder has both those layers, but between them is an attention layer that helps the decoder focus on relevant\nparts of the input sentence (similar what attention does in seq2seq models (https://jalammar.github.io/visualizing-",
+                    "rerank_score": 1.3061230182647705
+                },
+                {
+                    "page_number": 4,
+                    "chunk_index": 1,
+                    "text": "they receive a list of vectors each of the size 512 – In the bottom encoder that would be the word embeddings, but in\nother encoders, it would be the output of the encoder that’s directly below. The size of this list is hyperparameter we\ncan set – basically it would be the length of the longest sentence in our training dataset.\nAfter embedding the words in our input sequence, each of them flows through each of the two layers of the encoder.\nHere we begin to see one key property of the Transformer, which is that the word in each position flows through its\nown path in the encoder. There are dependencies between these paths in the self-attention layer. The feed-forward\nlayer does not have those dependencies, however, and thus the various paths can be executed in parallel while",
+                    "rerank_score": 0.5292098522186279
+                },
+                {
+                    "page_number": 17,
+                    "chunk_index": 0,
+                    "text": "The self attention layers in the decoder operate in a slightly different way than the one in the encoder:\nIn the decoder, the self-attention layer is only allowed to attend to earlier positions in the output sequence. This is\ndone by masking future positions (setting them to -inf) before the softmax step in the self-attention calculation.\nThe “Encoder-Decoder Attention” layer works just like multiheaded self-attention, except it creates its Queries matrix\nfrom the layer below it, and takes the Keys and Values matrix from the output of the encoder stack.\nThe Final Linear and Softmax Layer\nThe decoder stack outputs a vector of floats. How do we turn that into a word? That’s the job of the final Linear layer\nwhich is followed by a Softmax Layer.",
+                    "rerank_score": -0.08413434028625488
+                },
+                {
+                    "page_number": 4,
+                    "chunk_index": 0,
+                    "text": "Bringing The Tensors Into The Picture\nNow that we’ve seen the major components of the model, let’s start to look at the various vectors/tensors and how\nthey flow between these components to turn the input of a trained model into an output.\nAs is the case in NLP applications in general, we begin by turning each input word into a vector using an embedding\nalgorithm (https://medium.com/deeper-learning/glossary-of-deep-learning-word-embedding-f90c3cec34ca).\nEach word is embedded into a vector of size 512. We'll represent those vectors with these simple boxes.\nThe embedding only happens in the bottom-most encoder. The abstraction that is common to all the encoders is that\nthey receive a list of vectors each of the size 512 – In the bottom encoder that would be the word embeddings, but in",
+                    "rerank_score": -0.2642451226711273
+                }
+            ],
+            "retrieval_metrics": {
+                "precision_at_k": 0.25,
+                "recall_at_k": 1.0,
+                "mrr": 0.3333333333333333
+            },
+            "generated_answer": "Before any word reaches an encoder, it is first converted into a numeric vector. Each input word is passed through an embedding algorithm, which maps the word to a vector of size 512. This embedding step occurs in the bottom‑most encoder, after which the resulting list of 512‑dimensional vectors is fed into the encoder’s layers【Source 3】.",
+            "returned_sources": [
+                {
+                    "source": "Source 1",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 5,
+                    "chunk_index": 0
+                },
+                {
+                    "source": "Source 2",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 4,
+                    "chunk_index": 1
+                },
+                {
+                    "source": "Source 3",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 4,
+                    "chunk_index": 0
+                }
+            ],
+            "answer_metrics": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "reason": "The answer correctly states that input words are converted to vectors via an embedding algorithm of size 512 before entering the encoder, matching both the expected answer and the retrieved context. All claims are supported by the provided material."
+            },
+            "unanswerable_fallback_correct": null
+        },
+        {
+            "question": "How does self-attention help the model understand the word 'it' in a sentence?",
+            "document_id": 4,
+            "expected_answer": "Self-attention allows the model to associate the word 'it' with 'animal' by looking at other relevant positions in the input sequence.",
+            "relevant_pages": [
+                5
+            ],
+            "retrieved_pages": [
+                5,
+                5,
+                3,
+                9,
+                12
+            ],
+            "retrieved_chunks": [
+                {
+                    "page_number": 5,
+                    "chunk_index": 1,
+                    "text": "Don’t be fooled by me throwing around the word “self-attention” like it’s a concept everyone should be familiar with. I\nhad personally never came across the concept until reading the Attention is All You Need paper. Let us distill how it\nworks.\nSay the following sentence is an input sentence we want to translate:\n”The animal didn't cross the street because it was too tired”\nWhat does “it” in this sentence refer to? Is it referring to the street or to the animal? It’s a simple question to a human,\nbut not as simple to an algorithm.\nWhen the model is processing the word “it”, self-attention allows it to associate “it” with “animal”.\nAs the model processes each word (each position in the input sequence), self attention allows it to look at other",
+                    "rerank_score": 6.97852897644043
+                },
+                {
+                    "page_number": 5,
+                    "chunk_index": 2,
+                    "text": "As the model processes each word (each position in the input sequence), self attention allows it to look at other\npositions in the input sequence for clues that can help lead to a better encoding for this word.\nIf you’re familiar with RNNs, think of how maintaining a hidden state allows an RNN to incorporate its representation\nof previous words/vectors it has processed with the current one it’s processing. Self-attention is the method the\nTransformer uses to bake the “understanding” of other relevant words into the one we’re currently processing.\n1/31/26, 3:38 PM\nThe Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.\nhttps://jalammar.github.io/illustrated-transformer/\n5/22",
+                    "rerank_score": 6.929662704467773
+                },
+                {
+                    "page_number": 3,
+                    "chunk_index": 0,
+                    "text": "The encoders are all identical in structure (yet they do not share weights). Each one is broken down into two sub-\nlayers:\nThe encoder’s inputs first flow through a self-attention layer – a layer that helps the encoder look at other words in the\ninput sentence as it encodes a specific word. We’ll look closer at self-attention later in the post.\nThe outputs of the self-attention layer are fed to a feed-forward neural network. The exact same feed-forward network\nis independently applied to each position.\nThe decoder has both those layers, but between them is an attention layer that helps the decoder focus on relevant\nparts of the input sentence (similar what attention does in seq2seq models (https://jalammar.github.io/visualizing-",
+                    "rerank_score": 4.635663986206055
+                },
+                {
+                    "page_number": 9,
+                    "chunk_index": 0,
+                    "text": "Every row in the X matrix corresponds to a word in the input sentence. We again see the difference in size of the embedding vector (512,\nor 4 boxes in the figure), and the q/k/v vectors (64, or 3 boxes in the figure)\nFinally, since we’re dealing with matrices, we can condense steps two through six in one formula to calculate the\noutputs of the self-attention layer.\nThe self-attention calculation in matrix form\nThe Beast With Many Heads\nThe paper further refined the self-attention layer by adding a mechanism called “multi-headed” attention. This\nimproves the performance of the attention layer in two ways:\n1. It expands the model’s ability to focus on different positions. Yes, in the example above, z1 contains a little bit of",
+                    "rerank_score": 4.591719627380371
+                },
+                {
+                    "page_number": 12,
+                    "chunk_index": 0,
+                    "text": "As we encode the word \"it\", one attention head is focusing most on \"the animal\", while another is focusing on \"tired\" -- in a sense, the\nmodel's representation of the word \"it\" bakes in some of the representation of both \"animal\" and \"tired\".\nIf we add all the attention heads to the picture, however, things can be harder to interpret:\nRepresenting The Order of The Sequence Using Positional Encoding\nOne thing that’s missing from the model as we have described it so far is a way to account for the order of the words\nin the input sequence.\nTo address this, the transformer adds a vector to each input embedding. These vectors follow a specific pattern that\nthe model learns, which helps it determine the position of each word, or the distance between different words in the",
+                    "rerank_score": 3.6924073696136475
+                }
+            ],
+            "retrieval_metrics": {
+                "precision_at_k": 0.25,
+                "recall_at_k": 1.0,
+                "mrr": 1.0
+            },
+            "generated_answer": "Self‑attention lets the model “look around” the whole sentence when it is encoding a particular token.  \nWhen the token **“it”** is being processed, the self‑attention mechanism can attend to other positions in the input—such as the earlier word **“animal”** (and even “tired”)—and combine those representations into the encoding of “it”. In this way the model can associate the pronoun with its true referent and bake contextual clues into its vector, producing a richer, more informed representation of the word “it” [Source 1] [Source 2] [Source 4].",
+            "returned_sources": [
+                {
+                    "source": "Source 1",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 5,
+                    "chunk_index": 1
+                },
+                {
+                    "source": "Source 2",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 5,
+                    "chunk_index": 2
+                },
+                {
+                    "source": "Source 3",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 3,
+                    "chunk_index": 0
+                },
+                {
+                    "source": "Source 4",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 12,
+                    "chunk_index": 0
+                }
+            ],
+            "answer_metrics": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "reason": "The answer correctly explains that self‑attention lets the model look at other positions (e.g., the word “animal”) when encoding “it”, thereby associating the pronoun with its referent, which matches the expected answer. All statements are directly supported by the retrieved context, which mentions self‑attention associating “it” with “animal” and attending to both “animal” and “tired”."
+            },
+            "unanswerable_fallback_correct": null
+        },
+        {
+            "question": "What are the three vectors created during the self-attention calculation?",
+            "document_id": 4,
+            "expected_answer": "The three vectors are Query, Key, and Value. They are created by multiplying the input embedding by three weight matrices trained during the training process.",
+            "relevant_pages": [
+                6
+            ],
+            "retrieved_pages": [
+                6,
+                9,
+                7,
+                8,
+                7
+            ],
+            "retrieved_chunks": [
+                {
+                    "page_number": 6,
+                    "chunk_index": 0,
+                    "text": "As we are encoding the word \"it\" in encoder #5 (the top encoder in the stack), part of the attention mechanism was focusing on \"The\nAnimal\", and baked a part of its representation into the encoding of \"it\".\nBe sure to check out the Tensor2Tensor notebook\n(https://colab.research.google.com/github/tensorflow/tensor2tensor/blob/master/tensor2tensor/notebooks/hello_t2t.ipynb)\nwhere you can load a Transformer model, and examine it using this interactive visualization.\nSelf-Attention in Detail\nLet’s first look at how to calculate self-attention using vectors, then proceed to look at how it’s actually implemented –\nusing matrices.\nThe first step in calculating self-attention is to create three vectors from each of the encoder’s input vectors (in this",
+                    "rerank_score": 5.491294860839844
+                },
+                {
+                    "page_number": 9,
+                    "chunk_index": 0,
+                    "text": "Every row in the X matrix corresponds to a word in the input sentence. We again see the difference in size of the embedding vector (512,\nor 4 boxes in the figure), and the q/k/v vectors (64, or 3 boxes in the figure)\nFinally, since we’re dealing with matrices, we can condense steps two through six in one formula to calculate the\noutputs of the self-attention layer.\nThe self-attention calculation in matrix form\nThe Beast With Many Heads\nThe paper further refined the self-attention layer by adding a mechanism called “multi-headed” attention. This\nimproves the performance of the attention layer in two ways:\n1. It expands the model’s ability to focus on different positions. Yes, in the example above, z1 contains a little bit of",
+                    "rerank_score": 4.389883041381836
+                },
+                {
+                    "page_number": 7,
+                    "chunk_index": 0,
+                    "text": "What are the “query”, “key”, and “value” vectors?\nThey’re abstractions that are useful for calculating and thinking about attention. Once you proceed with reading how\nattention is calculated below, you’ll know pretty much all you need to know about the role each of these vectors plays.\nThe second step in calculating self-attention is to calculate a score. Say we’re calculating the self-attention for the\nfirst word in this example, “Thinking”. We need to score each word of the input sentence against this word. The score\ndetermines how much focus to place on other parts of the input sentence as we encode a word at a certain position.\nThe score is calculated by taking the dot product of the query vector with the key vector of the respective word we’re",
+                    "rerank_score": 4.181271553039551
+                },
+                {
+                    "page_number": 8,
+                    "chunk_index": 1,
+                    "text": "That concludes the self-attention calculation. The resulting vector is one we can send along to the feed-forward neural\nnetwork. In the actual implementation, however, this calculation is done in matrix form for faster processing. So let’s\nlook at that now that we’ve seen the intuition of the calculation on the word level.\nMatrix Calculation of Self-Attention\nThe first step is to calculate the Query, Key, and Value matrices. We do that by packing our embeddings into a matrix\nX, and multiplying it by the weight matrices we’ve trained (WQ, WK, WV).\n1/31/26, 3:38 PM\nThe Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.\nhttps://jalammar.github.io/illustrated-transformer/\n8/22",
+                    "rerank_score": 3.6297616958618164
+                },
+                {
+                    "page_number": 7,
+                    "chunk_index": 1,
+                    "text": "The score is calculated by taking the dot product of the query vector with the key vector of the respective word we’re\nscoring. So if we’re processing the self-attention for the word in position #1, the first score would be the dot product of\nq1 and k1. The second score would be the dot product of q1 and k2.\nThe third and fourth steps are to divide the scores by 8 (the square root of the dimension of the key vectors used in\nthe paper – 64. This leads to having more stable gradients. There could be other possible values here, but this is the\ndefault), then pass the result through a softmax operation. Softmax normalizes the scores so they’re all positive and\nadd up to 1.\n1/31/26, 3:38 PM\nThe Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.",
+                    "rerank_score": 2.723834991455078
+                }
+            ],
+            "retrieval_metrics": {
+                "precision_at_k": 0.25,
+                "recall_at_k": 1.0,
+                "mrr": 1.0
+            },
+            "generated_answer": "The self‑attention calculation first creates three kinds of vectors for each token:\n\n* **Query vector**\n* **Key vector**\n* **Value vector**  \n\nThese three vectors (often abbreviated as q, k, v) are used to compute attention scores and the final output. 【Source 2】 【Source 1】",
+            "returned_sources": [
+                {
+                    "source": "Source 1",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 9,
+                    "chunk_index": 0
+                },
+                {
+                    "source": "Source 2",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 7,
+                    "chunk_index": 0
+                },
+                {
+                    "source": "Source 3",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 8,
+                    "chunk_index": 1
+                }
+            ],
+            "answer_metrics": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "reason": "The answer correctly lists Query, Key, and Value as the three vectors, matching the expected answer. The retrieved context explicitly mentions these three vectors being created for self‑attention, so the answer is fully supported by the provided material."
+            },
+            "unanswerable_fallback_correct": null
+        },
+        {
+            "question": "How is the self-attention score calculated?",
+            "document_id": 4,
+            "expected_answer": "The score is calculated by taking the dot product of the Query vector with the Key vector of the respective word being evaluated. The scores are divided by the square root of the key dimension and passed through a Softmax operation.",
+            "relevant_pages": [
+                7
+            ],
+            "retrieved_pages": [
+                7,
+                7,
+                8,
+                8,
+                9
+            ],
+            "retrieved_chunks": [
+                {
+                    "page_number": 7,
+                    "chunk_index": 1,
+                    "text": "The score is calculated by taking the dot product of the query vector with the key vector of the respective word we’re\nscoring. So if we’re processing the self-attention for the word in position #1, the first score would be the dot product of\nq1 and k1. The second score would be the dot product of q1 and k2.\nThe third and fourth steps are to divide the scores by 8 (the square root of the dimension of the key vectors used in\nthe paper – 64. This leads to having more stable gradients. There could be other possible values here, but this is the\ndefault), then pass the result through a softmax operation. Softmax normalizes the scores so they’re all positive and\nadd up to 1.\n1/31/26, 3:38 PM\nThe Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.",
+                    "rerank_score": 8.867446899414062
+                },
+                {
+                    "page_number": 7,
+                    "chunk_index": 0,
+                    "text": "What are the “query”, “key”, and “value” vectors?\nThey’re abstractions that are useful for calculating and thinking about attention. Once you proceed with reading how\nattention is calculated below, you’ll know pretty much all you need to know about the role each of these vectors plays.\nThe second step in calculating self-attention is to calculate a score. Say we’re calculating the self-attention for the\nfirst word in this example, “Thinking”. We need to score each word of the input sentence against this word. The score\ndetermines how much focus to place on other parts of the input sentence as we encode a word at a certain position.\nThe score is calculated by taking the dot product of the query vector with the key vector of the respective word we’re",
+                    "rerank_score": 8.127779006958008
+                },
+                {
+                    "page_number": 8,
+                    "chunk_index": 1,
+                    "text": "That concludes the self-attention calculation. The resulting vector is one we can send along to the feed-forward neural\nnetwork. In the actual implementation, however, this calculation is done in matrix form for faster processing. So let’s\nlook at that now that we’ve seen the intuition of the calculation on the word level.\nMatrix Calculation of Self-Attention\nThe first step is to calculate the Query, Key, and Value matrices. We do that by packing our embeddings into a matrix\nX, and multiplying it by the weight matrices we’ve trained (WQ, WK, WV).\n1/31/26, 3:38 PM\nThe Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.\nhttps://jalammar.github.io/illustrated-transformer/\n8/22",
+                    "rerank_score": 7.003140449523926
+                },
+                {
+                    "page_number": 8,
+                    "chunk_index": 0,
+                    "text": "This softmax score determines how much each word will be expressed at this position. Clearly the word at this\nposition will have the highest softmax score, but sometimes it’s useful to attend to another word that is relevant to the\ncurrent word.\nThe fifth step is to multiply each value vector by the softmax score (in preparation to sum them up). The intuition here\nis to keep intact the values of the word(s) we want to focus on, and drown-out irrelevant words (by multiplying them by\ntiny numbers like 0.001, for example).\nThe sixth step is to sum up the weighted value vectors. This produces the output of the self-attention layer at this\nposition (for the first word).\nThat concludes the self-attention calculation. The resulting vector is one we can send along to the feed-forward neural",
+                    "rerank_score": 6.869653701782227
+                },
+                {
+                    "page_number": 9,
+                    "chunk_index": 0,
+                    "text": "Every row in the X matrix corresponds to a word in the input sentence. We again see the difference in size of the embedding vector (512,\nor 4 boxes in the figure), and the q/k/v vectors (64, or 3 boxes in the figure)\nFinally, since we’re dealing with matrices, we can condense steps two through six in one formula to calculate the\noutputs of the self-attention layer.\nThe self-attention calculation in matrix form\nThe Beast With Many Heads\nThe paper further refined the self-attention layer by adding a mechanism called “multi-headed” attention. This\nimproves the performance of the attention layer in two ways:\n1. It expands the model’s ability to focus on different positions. Yes, in the example above, z1 contains a little bit of",
+                    "rerank_score": 5.920347213745117
+                }
+            ],
+            "retrieval_metrics": {
+                "precision_at_k": 0.3333333333333333,
+                "recall_at_k": 1.0,
+                "mrr": 1.0
+            },
+            "generated_answer": "The self‑attention score for a given word is obtained by first taking the **dot product** of that word’s **query vector** with the **key vector** of the word being scored. After the dot products are computed, the scores are **scaled** by dividing them by the square‑root of the key‑vector dimension (e.g., ÷ 8 when the dimension is 64) to keep the gradients stable, and finally the scaled scores are passed through a **softmax** so they become positive values that sum to 1【Source 1】. This dot‑product‑then‑scale‑then‑softmax procedure defines how the self‑attention score is calculated【Source 2】.",
+            "returned_sources": [
+                {
+                    "source": "Source 1",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 7,
+                    "chunk_index": 1
+                },
+                {
+                    "source": "Source 2",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 7,
+                    "chunk_index": 0
+                }
+            ],
+            "answer_metrics": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "reason": "The generated answer accurately describes the self-attention score calculation: dot product of query and key, scaling by the square root of the key dimension, and applying softmax. This matches both the expected answer and the retrieved context without adding unsupported information."
+            },
+            "unanswerable_fallback_correct": null
+        },
+        {
+            "question": "How does Multi-Head Attention work?",
+            "document_id": 4,
+            "expected_answer": "Multi-Head Attention uses multiple sets of Query, Key, and Value weight matrices. Each set performs a separate attention calculation. The resulting matrices are concatenated and multiplied by an additional weight matrix called WO.",
+            "relevant_pages": [
+                9,
+                10
+            ],
+            "retrieved_pages": [
+                10,
+                9,
+                17,
+                11,
+                6
+            ],
+            "retrieved_chunks": [
+                {
+                    "page_number": 10,
+                    "chunk_index": 0,
+                    "text": "2. It gives the attention layer multiple “representation subspaces”. As we’ll see next, with multi-headed attention we\nhave not only one, but multiple sets of Query/Key/Value weight matrices (the Transformer uses eight attention\nheads, so we end up with eight sets for each encoder/decoder). Each of these sets is randomly initialized. Then,\nafter training, each set is used to project the input embeddings (or vectors from lower encoders/decoders) into a\ndifferent representation subspace.\nWith multi-headed attention, we maintain separate Q/K/V weight matrices for each head resulting in different Q/K/V matrices. As we did\nbefore, we multiply X by the WQ/WK/WV matrices to produce Q/K/V matrices.",
+                    "rerank_score": 6.222785949707031
+                },
+                {
+                    "page_number": 9,
+                    "chunk_index": 0,
+                    "text": "Every row in the X matrix corresponds to a word in the input sentence. We again see the difference in size of the embedding vector (512,\nor 4 boxes in the figure), and the q/k/v vectors (64, or 3 boxes in the figure)\nFinally, since we’re dealing with matrices, we can condense steps two through six in one formula to calculate the\noutputs of the self-attention layer.\nThe self-attention calculation in matrix form\nThe Beast With Many Heads\nThe paper further refined the self-attention layer by adding a mechanism called “multi-headed” attention. This\nimproves the performance of the attention layer in two ways:\n1. It expands the model’s ability to focus on different positions. Yes, in the example above, z1 contains a little bit of",
+                    "rerank_score": 4.555910587310791
+                },
+                {
+                    "page_number": 17,
+                    "chunk_index": 0,
+                    "text": "The self attention layers in the decoder operate in a slightly different way than the one in the encoder:\nIn the decoder, the self-attention layer is only allowed to attend to earlier positions in the output sequence. This is\ndone by masking future positions (setting them to -inf) before the softmax step in the self-attention calculation.\nThe “Encoder-Decoder Attention” layer works just like multiheaded self-attention, except it creates its Queries matrix\nfrom the layer below it, and takes the Keys and Values matrix from the output of the encoder stack.\nThe Final Linear and Softmax Layer\nThe decoder stack outputs a vector of floats. How do we turn that into a word? That’s the job of the final Linear layer\nwhich is followed by a Softmax Layer.",
+                    "rerank_score": 4.242063999176025
+                },
+                {
+                    "page_number": 11,
+                    "chunk_index": 0,
+                    "text": "That’s pretty much all there is to multi-headed self-attention. It’s quite a handful of matrices, I realize. Let me try to put\nthem all in one visual so we can look at them in one place\nNow that we have touched upon attention heads, let’s revisit our example from before to see where the different\nattention heads are focusing as we encode the word “it” in our example sentence:\n1/31/26, 3:38 PM\nThe Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.\nhttps://jalammar.github.io/illustrated-transformer/\n11/22",
+                    "rerank_score": 3.4523518085479736
+                },
+                {
+                    "page_number": 6,
+                    "chunk_index": 1,
+                    "text": "case, the embedding of each word). So for each word, we create a Query vector, a Key vector, and a Value vector.\nThese vectors are created by multiplying the embedding by three matrices that we trained during the training process.\nNotice that these new vectors are smaller in dimension than the embedding vector. Their dimensionality is 64, while\nthe embedding and encoder input/output vectors have dimensionality of 512. They don’t HAVE to be smaller, this is an\narchitecture choice to make the computation of multiheaded attention (mostly) constant.\nMultiplying x1 by the WQ weight matrix produces q1, the \"query\" vector associated with that word. We end up creating a \"query\", a \"key\",\nand a \"value\" projection of each word in the input sentence.\n1/31/26, 3:38 PM",
+                    "rerank_score": 1.6026880741119385
+                }
+            ],
+            "retrieval_metrics": {
+                "precision_at_k": 0.4,
+                "recall_at_k": 1.0,
+                "mrr": 1.0
+            },
+            "generated_answer": "Multi‑Head Attention extends the basic self‑attention mechanism by running several attention “heads” in parallel, each of which works in its own learned representation subspace.\n\n1. **Separate Q/K/V projections for each head** – For every head the model keeps its own weight matrices \\(W_Q, W_K, W_V\\). The input matrix \\(X\\) (one row per word) is multiplied by each set of matrices, producing distinct query, key and value matrices for that head. This means each head projects the same input embeddings into a different sub‑space. [Source 1]\n\n2. **Different sub‑spaces** – Because the weight matrices are randomly initialized and then learned independently, after training each head’s Q/K/V vectors capture different aspects of the input. In the Transformer the default is eight heads, so eight different sets of Q/K/V matrices are learned and applied. [Source 1]\n\n3. **Dimensionality** – The original embedding (e.g., 512‑dimensional) is projected down to a smaller size for the queries, keys and values (e.g., 64 dimensions per head). This reduction keeps the total computation roughly constant even with multiple heads. [Source 3]\n\n4. **Parallel attention computation** – Each head independently performs the self‑attention calculation (scaled dot‑product of its queries and keys, softmax weighting of its values). Because the heads operate on different sub‑spaces, they can attend to different positions or capture different relational patterns in the same sentence. [Source 2]\n\n5. **Concatenation and final projection** – The outputs of all heads are concatenated and typically passed through a final linear layer to produce the combined attention output that feeds the next layer of the model.\n\nIn summary, Multi‑Head Attention works by maintaining separate Q/K/V weight matrices for each head, projecting the input embeddings into multiple representation subspaces, computing attention in each sub‑space in parallel, and then merging the results. This allows the model to focus on a richer set of relationships across the input sequence. [Source 1] [Source 2] [Source 3]",
+            "returned_sources": [
+                {
+                    "source": "Source 1",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 10,
+                    "chunk_index": 0
+                },
+                {
+                    "source": "Source 2",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 9,
+                    "chunk_index": 0
+                },
+                {
+                    "source": "Source 3",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 6,
+                    "chunk_index": 1
+                }
+            ],
+            "answer_metrics": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "reason": "The answer accurately describes multi‑head attention: multiple Q/K/V weight matrices per head, independent attention calculations, concatenation of head outputs, and a final linear projection (WO). All points are directly supported by the retrieved context."
+            },
+            "unanswerable_fallback_correct": null
+        },
+        {
+            "question": "Why does the Transformer use positional encoding?",
+            "document_id": 4,
+            "expected_answer": "Positional encoding provides information about the order of words in the input sequence. It adds a vector to each input embedding to help the model determine the position of each word and the distance between different words.",
+            "relevant_pages": [
+                12,
+                13
+            ],
+            "retrieved_pages": [
+                14,
+                12,
+                5,
+                14,
+                13
+            ],
+            "retrieved_chunks": [
+                {
+                    "page_number": 14,
+                    "chunk_index": 1,
+                    "text": "unseen lengths of sequences (e.g. if our trained model is asked to translate a sentence longer than any of those in\nour training set).\nJuly 2020 Update: The positional encoding shown above is from the Tensor2Tensor implementation of the\nTransformer. The method shown in the paper is slightly different in that it doesn’t directly concatenate, but interweaves\nthe two signals. The following figure shows what that looks like. Here’s the code to generate it\n(https://github.com/jalammar/jalammar.github.io/blob/master/notebookes/transformer/transformer_positional_encoding_graph.ip\n1/31/26, 3:38 PM\nThe Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.\nhttps://jalammar.github.io/illustrated-transformer/\n14/22",
+                    "rerank_score": 4.258609771728516
+                },
+                {
+                    "page_number": 12,
+                    "chunk_index": 0,
+                    "text": "As we encode the word \"it\", one attention head is focusing most on \"the animal\", while another is focusing on \"tired\" -- in a sense, the\nmodel's representation of the word \"it\" bakes in some of the representation of both \"animal\" and \"tired\".\nIf we add all the attention heads to the picture, however, things can be harder to interpret:\nRepresenting The Order of The Sequence Using Positional Encoding\nOne thing that’s missing from the model as we have described it so far is a way to account for the order of the words\nin the input sequence.\nTo address this, the transformer adds a vector to each input embedding. These vectors follow a specific pattern that\nthe model learns, which helps it determine the position of each word, or the distance between different words in the",
+                    "rerank_score": 3.7203428745269775
+                },
+                {
+                    "page_number": 5,
+                    "chunk_index": 2,
+                    "text": "As the model processes each word (each position in the input sequence), self attention allows it to look at other\npositions in the input sequence for clues that can help lead to a better encoding for this word.\nIf you’re familiar with RNNs, think of how maintaining a hidden state allows an RNN to incorporate its representation\nof previous words/vectors it has processed with the current one it’s processing. Self-attention is the method the\nTransformer uses to bake the “understanding” of other relevant words into the one we’re currently processing.\n1/31/26, 3:38 PM\nThe Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.\nhttps://jalammar.github.io/illustrated-transformer/\n5/22",
+                    "rerank_score": 3.3426337242126465
+                },
+                {
+                    "page_number": 14,
+                    "chunk_index": 0,
+                    "text": "A real example of positional encoding for 20 words (rows) with an embedding size of 512 (columns). You can see that it appears split in\nhalf down the center. That's because the values of the left half are generated by one function (which uses sine), and the right half is\ngenerated by another function (which uses cosine). They're then concatenated to form each of the positional encoding vectors.\nThe formula for positional encoding is described in the paper (section 3.5). You can see the code for generating\npositional encodings in get_timing_signal_1d()\n(https://github.com/tensorflow/tensor2tensor/blob/23bd23b9830059fbc349381b70d9429b5c40a139/tensor2tensor/layers/comm\nThis is not the only possible method for positional encoding. It, however, gives the advantage of being able to scale to",
+                    "rerank_score": 3.1753199100494385
+                },
+                {
+                    "page_number": 13,
+                    "chunk_index": 0,
+                    "text": "To give the model a sense of the order of the words, we add positional encoding vectors -- the values of which follow a specific pattern.\nIf we assumed the embedding has a dimensionality of 4, the actual positional encodings would look like this:\nA real example of positional encoding with a toy embedding size of 4\nWhat might this pattern look like?\nIn the following figure, each row corresponds to a positional encoding of a vector. So the first row would be the vector\nwe’d add to the embedding of the first word in an input sequence. Each row contains 512 values – each with a value\nbetween 1 and -1. We’ve color-coded them so the pattern is visible.\n1/31/26, 3:38 PM\nThe Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.",
+                    "rerank_score": 3.1683292388916016
+                }
+            ],
+            "retrieval_metrics": {
+                "precision_at_k": 0.5,
+                "recall_at_k": 1.0,
+                "mrr": 0.5
+            },
+            "generated_answer": "The Transformer has no built‑in notion of word order, so it needs an extra signal to tell it where each token occurs in the sequence. Positional encoding vectors are added to the input embeddings to give the model a sense of the order (and relative distances) of the words — without them the model could not distinguish “the animal … it” from “it … the animal.” [Source 1] [Source 2]",
+            "returned_sources": [
+                {
+                    "source": "Source 1",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 12,
+                    "chunk_index": 0
+                },
+                {
+                    "source": "Source 2",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 13,
+                    "chunk_index": 0
+                }
+            ],
+            "answer_metrics": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "reason": "The answer correctly states that positional encoding provides order information by adding vectors to input embeddings, matching the expected answer. The retrieved context explicitly mentions that the transformer lacks inherent order information, adds a vector to each embedding, and that these vectors help determine positions and distances, fully supporting the answer."
+            },
+            "unanswerable_fallback_correct": null
+        },
+        {
+            "question": "How does the decoder prevent itself from attending to future positions?",
+            "document_id": 4,
+            "expected_answer": "The decoder's self-attention layer is allowed to attend only to earlier positions in the output sequence. Future positions are masked by setting them to negative infinity before the Softmax step.",
+            "relevant_pages": [
+                17
+            ],
+            "retrieved_pages": [
+                17,
+                16,
+                3,
+                20,
+                16
+            ],
+            "retrieved_chunks": [
+                {
+                    "page_number": 17,
+                    "chunk_index": 0,
+                    "text": "The self attention layers in the decoder operate in a slightly different way than the one in the encoder:\nIn the decoder, the self-attention layer is only allowed to attend to earlier positions in the output sequence. This is\ndone by masking future positions (setting them to -inf) before the softmax step in the self-attention calculation.\nThe “Encoder-Decoder Attention” layer works just like multiheaded self-attention, except it creates its Queries matrix\nfrom the layer below it, and takes the Keys and Values matrix from the output of the encoder stack.\nThe Final Linear and Softmax Layer\nThe decoder stack outputs a vector of floats. How do we turn that into a word? That’s the job of the final Linear layer\nwhich is followed by a Softmax Layer.",
+                    "rerank_score": 4.556273937225342
+                },
+                {
+                    "page_number": 16,
+                    "chunk_index": 1,
+                    "text": "The following steps repeat the process until a special symbol is reached indicating the transformer decoder has\ncompleted its output. The output of each step is fed to the bottom decoder in the next time step, and the decoders\nbubble up their decoding results just like the encoders did. And just like we did with the encoder inputs, we embed and\nadd positional encoding to those decoder inputs to indicate the position of each word.\n1/31/26, 3:38 PM\nThe Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.\nhttps://jalammar.github.io/illustrated-transformer/\n16/22",
+                    "rerank_score": -5.8939361572265625
+                },
+                {
+                    "page_number": 3,
+                    "chunk_index": 0,
+                    "text": "The encoders are all identical in structure (yet they do not share weights). Each one is broken down into two sub-\nlayers:\nThe encoder’s inputs first flow through a self-attention layer – a layer that helps the encoder look at other words in the\ninput sentence as it encodes a specific word. We’ll look closer at self-attention later in the post.\nThe outputs of the self-attention layer are fed to a feed-forward neural network. The exact same feed-forward network\nis independently applied to each position.\nThe decoder has both those layers, but between them is an attention layer that helps the decoder focus on relevant\nparts of the input sentence (similar what attention does in seq2seq models (https://jalammar.github.io/visualizing-",
+                    "rerank_score": -7.209259986877441
+                },
+                {
+                    "page_number": 20,
+                    "chunk_index": 1,
+                    "text": "a very useful property of softmax which helps the training process.\nNow, because the model produces the outputs one at a time, we can assume that the model is selecting the word with\nthe highest probability from that probability distribution and throwing away the rest. That’s one way to do it (called\ngreedy decoding). Another way to do it would be to hold on to, say, the top two words (say, ‘I’ and ‘a’ for example),\nthen in the next step, run the model twice: once assuming the first output position was the word ‘I’, and another time\nassuming the first output position was the word ‘a’, and whichever version produced less error considering both\npositions #1 and #2 is kept. We repeat this for positions #2 and #3…etc. This method is called “beam search”, where",
+                    "rerank_score": -7.914436340332031
+                },
+                {
+                    "page_number": 16,
+                    "chunk_index": 0,
+                    "text": "The Decoder Side\nNow that we’ve covered most of the concepts on the encoder side, we basically know how the components of\ndecoders work as well. But let’s take a look at how they work together.\nThe encoder start by processing the input sequence. The output of the top encoder is then transformed into a set of\nattention vectors K and V. These are to be used by each decoder in its “encoder-decoder attention” layer which helps\nthe decoder focus on appropriate places in the input sequence:\nAfter finishing the encoding phase, we begin the decoding phase. Each step in the decoding phase outputs an element from the output\nsequence (the English translation sentence in this case).\nThe following steps repeat the process until a special symbol is reached indicating the transformer decoder has",
+                    "rerank_score": -7.919325828552246
+                }
+            ],
+            "retrieval_metrics": {
+                "precision_at_k": 0.25,
+                "recall_at_k": 1.0,
+                "mrr": 1.0
+            },
+            "generated_answer": "The decoder blocks attention to later tokens by applying a **mask** to the self‑attention scores.  \nBefore the softmax is computed, the scores for any future positions are set to ‑∞, so the softmax assigns them zero probability. This masking ensures the decoder can only attend to earlier positions in the output sequence【Source 1】.",
+            "returned_sources": [
+                {
+                    "source": "Source 1",
+                    "document_id": "4",
+                    "filename": "attention.pdf",
+                    "page_number": 17,
+                    "chunk_index": 0
+                }
+            ],
+            "answer_metrics": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "reason": "The answer correctly states that the decoder masks future positions by setting their scores to -∞ before the softmax, matching both the expected answer and the retrieved context."
+            },
+            "unanswerable_fallback_correct": null
+        }
+    ]
+}
